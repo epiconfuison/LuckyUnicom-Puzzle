@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>联通文创 H5</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <main class="phone" aria-live="polite">
+      <section class="screen screen-loading is-active" data-screen="loading">
+        <img class="corner-logo" src="./assets/images/logo.png" alt="联通文创" />
+        <div class="loader-card">
+          <img class="loader-mascot" src="./assets/images/loader-mascot.jpg" alt="通通" />
+          <h1>联通文创潮玩局</h1>
+          <p>正在召集马墩墩与通通</p>
+          <div class="loader-track">
+            <div id="loaderBar" class="loader-bar"></div>
+            <img id="loaderHead" class="loader-head" src="./assets/images/loader-head.jpg" alt="" />
+          </div>
+          <strong id="loaderText">0%</strong>
+        </div>
+      </section>
+
+      <section class="screen screen-cover" data-screen="home">
+        <img class="cover-frame" src="./assets/images/cover-frame.jpg" alt="" />
+        <img class="corner-logo" src="./assets/images/logo.png" alt="联通文创" />
+        <div class="cover-content">
+          <p class="eyebrow">骏马传讯千里喜 通通送福万家欣</p>
+          <h2 class="cover-title">点亮你的联通好运图鉴</h2>
+          <img class="cover-hero" src="./assets/images/cover-main.png" alt="联通好运图鉴封面" />
+          <div class="cover-actions">
+            <button class="primary-btn" type="button" data-start="puzzle">开始拼图</button>
+            <button class="secondary-btn" type="button" data-start="match">马墩墩消消乐</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" data-screen="puzzle">
+        <header class="topbar">
+          <button class="back-btn" type="button" data-nav="home" aria-label="返回">?</button>
+          <div>
+            <p>拼图小游戏</p>
+            <h2>拼出联通好运图鉴</h2>
+          </div>
+          <button class="small-btn" type="button" data-reset="puzzle">重开</button>
+        </header>
+
+        <div class="score-strip">
+          <span>步数 <strong id="puzzleMoves">0</strong></span>
+          <span>用时 <strong id="puzzleTime">0s</strong></span>
+          <span>完成 <strong id="puzzleProgress">0/8</strong></span>
+        </div>
+
+        <div class="puzzle-stage">
+          <div id="puzzleBoard" class="puzzle-board" aria-label="3乘3滑块拼图"></div>
+          <div class="puzzle-preview">
+            <img src="./assets/images/puzzle-reference.jpg" alt="拼图参考图" />
+            <p>点击空格旁边的图块移动，按顺序拼回完整通通图案。</p>
+          </div>
+        </div>
+        <p id="puzzleHint" class="hint">移动相邻图块，让图案恢复完整。</p>
+      </section>
+
+      <section class="screen" data-screen="match">
+        <header class="topbar">
+          <button class="back-btn" type="button" data-nav="home" aria-label="返回">?</button>
+          <div>
+            <p>马墩墩消消乐</p>
+            <h2>18 步连消六色好运</h2>
+          </div>
+          <button class="small-btn" type="button" data-reset="match">重开</button>
+        </header>
+
+        <div class="score-strip two">
+          <span>分数 <strong id="matchScore">0</strong></span>
+          <span>步数 <strong id="matchMoves">18</strong></span>
+        </div>
+
+        <div id="matchBoard" class="match-board" aria-label="6乘6消消乐棋盘"></div>
+        <p class="hint">交换相邻马墩墩，连成 3 个及以上即可消除。18 步结束后抽取六色祝福。</p>
+      </section>
+
+      <section class="screen screen-result" data-screen="result">
+        <img class="corner-logo" src="./assets/images/logo.png" alt="联通文创" />
+        <div class="result-card">
+          <img id="resultImage" src="./assets/images/horse-1.png" alt="六色马墩墩" />
+          <p class="eyebrow" id="resultKicker">好运抽取</p>
+          <h2 id="resultTitle">抽中六色马墩墩</h2>
+          <p id="resultBlessing" class="result-blessing">一马当先，马到成功</p>
+          <p id="resultText">好运祝福已送达，收藏属于你的联通文创图鉴。</p>
+        </div>
+        <div class="cover-actions">
+          <button class="primary-btn" type="button" data-start="puzzle">再玩拼图</button>
+          <button class="secondary-btn" type="button" data-start="match">挑战消消乐</button>
+          <button class="plain-btn" type="button" data-nav="home">返回封面</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="./scripts/main.js"></script>
+  </body>
+</html>
